@@ -25,6 +25,9 @@ Student project, APEC PetroTechnic.
 - 📄 **Week 1 Project Charter (PDF, 2 pages):** [SmartGreen_Project_Charter.pdf](week%201/SmartGreen_Project_Charter.pdf) &middot; *([Word version](week%201/SmartGreen_Project_Charter.docx))*
 - 📐 **Week 2 Architecture Diagram & Data Structure:** [SmartGreen_Diagram_Data_Stack.pdf](week%202/SmartGreen_Diagram_Data_Stack.pdf)
 - 📋 **Week 2 Design & Architecture Guide:** [week 2/README.md](https://github.com/sususupernova25/SmartGreen/blob/main/week%202/README2.md)
+- 📱 **Week 3 Defense Presentation (PDF, 10 slides):** [SmartGreen_Week3_Presentation.pdf](week%203/SmartGreen_Week3_Presentation.pdf)
+- 📱 **Week 3 App Skeleton & Data Deliverable (PDF):** [SmartGreen_Week3_App_Skeleton_and_Data.pdf](week%203/SmartGreen_Week3_App_Skeleton_and_Data.pdf)
+- 📋 **Week 3 Defense Guide & Architecture Report:** [week 3/README.md](week%203/README.md)
 - 🎨 **Clickable Prototype (Figma):** [SmartGreen Figma Prototype](https://www.figma.com/design/cvlv7QEPyrq8k96gOdL6Df/SmartGreen-House-DRAM?node-id=0-1&t=jOlUz4dlhIxxs6nY-1)
 - 🎨 **Style Guide (Logo, Colors, Fonts):** [SmartGreen Style Guide](https://www.figma.com/design/cvlv7QEPyrq8k96gOdL6Df/SmartGreen-House-DRAM?node-id=3-6093&t=IPj4AVZUxytpV34P-4) · [Logo](https://www.figma.com/design/cvlv7QEPyrq8k96gOdL6Df/SmartGreen-House-DRAM?node-id=3-6235&t=IPj4AVZUxytpV34P-4)
 
@@ -111,8 +114,18 @@ Security rule: each user can read and write only the greenhouse where `ownerId` 
    ```bash
    flutter pub get
    ```
-4. Add your own Firebase config (`google-services.json`) to `android/app/`. **Do not commit keys or passwords to GitHub.**
-5. Run the app:
+4. Configure Firebase locally (no keys are stored on GitHub):
+   - Copy the web config template and fill in your Firebase project values:
+     ```bash
+     cp lib/firebase_options.example.dart lib/firebase_options.dart
+     ```
+   - Add your Android `google-services.json` to `android/app/`.
+   - Both `lib/firebase_options.dart` and `google-services.json` are excluded in `.gitignore`. **Never commit keys or passwords to GitHub.**
+5. Populate Cloud Firestore with 7-day test data (including 45.2 °C alert anomaly on `day_5`):
+   ```bash
+   python "week 3/seed_firestore.py"
+   ```
+6. Run the app:
    ```bash
    flutter run
    ```
@@ -126,8 +139,8 @@ To test alerts and automation, change values (for example temperature to 45 °C 
 | Week | Goal | Status |
 |---|---|---|
 | 1 | Idea and team, project charter, repository | Done (Defended) |
-| 2 | Figma prototype, logo and colors, app diagram | Done (Ready for defense) |
-| 3 | App skeleton and database with test data | Planned |
+| 2 | Figma prototype, logo and colors, app diagram | Done (Defended) |
+| 3 | App skeleton and database with test data | Done (Ready for defense) |
 | 4 | Login, dashboard, device control (M1–M3) | Planned |
 | 5 | Automation, alerts, history, settings, no-internet mode (M4–M8) | Planned |
 | 6 | Extra feature, APK, demo video, final defense | Planned |
