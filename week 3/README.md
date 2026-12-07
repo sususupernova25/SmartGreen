@@ -110,12 +110,12 @@ greenhouses/
     │           wateringSchedule: "auto"
     │         }
     ├── history/
-    │     ├── day_1 .. day_3 (норма: 23.5 - 25.9 °C)
-    │     ├── day_4 (АНОМАЛИЯ: 45.2 °C, влажность почвы 22%)
-    │     └── day_5 .. day_7 (норма: 24.5 - 26.3 °C)
+    │     ├── day_1 .. day_4 (норма: 23.5 - 27.1 °C)
+    │     ├── day_5 (АНОМАЛИЯ: 45.2 °C, влажность почвы 22%)
+    │     └── day_6 .. day_7 (норма: 25.5 - 26.7 °C)
     └── alerts/
-          ├── alert_heat: { type: "critical", value: 37.0, title: "High Temperature" }
-          └── alert_soil: { type: "warning", value: 28.0, title: "Low Soil Moisture" }
+          ├── alert_1: { type: "critical", value: 37.0, title: "High Temperature Warning" }
+          └── alert_2: { type: "warning", value: 28.0, title: "Low Soil Moisture" }
 ```
 
 ---
@@ -123,9 +123,9 @@ greenhouses/
 ## 🧪 3.3. Тестовые данные и аномалия (15 / 15 баллов)
 
 * Данные отражают реальные агрономические условия выращивания томатов и зелени в резко континентальном климате Атырау.
-* Создана история непрерывных измерений за **7 полных дней**.
+* Создана история непрерывных измерений за **7 полных дней** (`day_1`–`day_7`).
 * **Критическая аномалия (Criterion 3.3):**
-  На **4-й день (Day 4)** зафиксирован аномальный пик температуры **45.2 °C** при падении влажности почвы до **22.0%**. Это моделирует волну аномальной жары для проверки алгоритмов тревог и автоматического открытия фрамуг теплицы (подготовка к Неделе 5).
+  В документе **`day_5`** зафиксирован аномальный пик температуры **45.2 °C** при падении влажности почвы до **22.0%**. Это моделирует волну аномальной жары для проверки алгоритмов тревог и автоматического открытия фрамуг теплицы (подготовка к Неделе 5).
 
 ---
 
@@ -200,7 +200,7 @@ lib/
 | Участник | GitHub | Зона ответственности на неделе 3 |
 |---|---|---|
 | **Diana** | [@diakitchq](https://github.com/diakitchq) | UI/UX вёрстка экранов по Figma, стили и шрифты, подготовка отчётов недели 3 |
-| **Raikhan** | [@rsakhtashevaa09](https://github.com/rsakhtashevaa09) | Экран настроек (`SettingsScreen`), профиль, Firebase конфигурация |
+| **Raikhan** | [@rsakhtashevaa09-sys](https://github.com/rsakhtashevaa09-sys) | Экран настроек (`SettingsScreen`), профиль, Firebase конфигурация |
 | **Assylai** | [@aamirzhanova24-hub](https://github.com/aamirzhanova24-hub) | Разработка Data Layer (`GreenhouseService`), подключение Cloud Firestore |
 | **Moldir** | [@sususupernova25](https://github.com/sususupernova25) | Заполнение базы данных тестовой историей и аномалией (`seed_firestore.py`), экраны `HistoryScreen` и `AlertsScreen` |
 

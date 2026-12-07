@@ -78,34 +78,34 @@
         {
           "day": "day_4",
           "timestamp": "2026-11-24T12:00:00Z",
-          "temperature": 45.2,
-          "soilMoisture": 22.0,
-          "airHumidity": 38.0,
-          "anomaly": true,
-          "notes": "CRITERION 3.3 TEST SPIKE: Extreme heatwave event triggering automatic roof vents"
+          "temperature": 27.1,
+          "soilMoisture": 66.0,
+          "airHumidity": 66.0,
+          "anomaly": false
         },
         {
           "day": "day_5",
           "timestamp": "2026-11-25T12:00:00Z",
-          "temperature": 26.3,
-          "soilMoisture": 64.0,
-          "airHumidity": 68.0,
-          "anomaly": false
+          "temperature": 45.2,
+          "soilMoisture": 22.0,
+          "airHumidity": 66.0,
+          "anomaly": true,
+          "notes": "CRITERION 3.3 TEST SPIKE: Extreme heatwave event triggering automatic roof vents"
         },
         {
           "day": "day_6",
           "timestamp": "2026-11-26T12:00:00Z",
-          "temperature": 24.5,
-          "soilMoisture": 66.0,
-          "airHumidity": 67.0,
+          "temperature": 25.5,
+          "soilMoisture": 62.0,
+          "airHumidity": 66.0,
           "anomaly": false
         },
         {
           "day": "day_7",
           "timestamp": "2026-11-27T12:00:00Z",
-          "temperature": 24.6,
+          "temperature": 26.7,
           "soilMoisture": 64.0,
-          "airHumidity": 68.0,
+          "airHumidity": 66.0,
           "anomaly": false
         }
       ],

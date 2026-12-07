@@ -13,7 +13,7 @@ Student project, APEC PetroTechnic.
 | Member | GitHub | Role |
 |---|---|---|
 | Diana | [@diakitchq](https://github.com/diakitchq) | UI/UX design, Figma, documentation |
-| Raikhan | [@rsakhtashevaa09](https://github.com/rsakhtashevaa09) | Login, settings, Firebase Authentication |
+| Raikhan | [@rsakhtashevaa09-sys](https://github.com/rsakhtashevaa09-sys) | Login, settings, Firebase Authentication |
 | Assylai | [@aamirzhanova24-hub](https://github.com/aamirzhanova24-hub) | Dashboard, device control, data layer |
 | Moldir | [@sususupernova25](https://github.com/sususupernova25) | Automation rules, alerts, history charts |
 
@@ -21,10 +21,11 @@ Student project, APEC PetroTechnic.
 
 ## Deliverables & Documentation
 
+- 🌐 **Live Working App (Web / iPhone PWA):** [https://sususupernova25.github.io/SmartGreen/](https://sususupernova25.github.io/SmartGreen/)
 - 📄 **Google Docs — Памятка для команды:** [SmartGreen Google Doc](https://docs.google.com/document/d/1EP-5aU9Sq6obncd25uNDSw6udTVA61RSjYy-1nX6b7w/edit)
 - 📄 **Week 1 Project Charter (PDF, 2 pages):** [SmartGreen_Project_Charter.pdf](week%201/SmartGreen_Project_Charter.pdf) &middot; *([Word version](week%201/SmartGreen_Project_Charter.docx))*
 - 📐 **Week 2 Architecture Diagram & Data Structure:** [SmartGreen_Diagram_Data_Stack.pdf](week%202/SmartGreen_Diagram_Data_Stack.pdf)
-- 📋 **Week 2 Design & Architecture Guide:** [week 2/README.md](https://github.com/sususupernova25/SmartGreen/blob/main/week%202/README2.md)
+- 📋 **Week 2 Design & Architecture Guide:** [week 2/README.md](week%202/README.md)
 - 📱 **Week 3 Defense Presentation (PDF, 10 slides):** [SmartGreen_Week3_Presentation.pdf](week%203/SmartGreen_Week3_Presentation.pdf)
 - 📱 **Week 3 App Skeleton & Data Deliverable (PDF):** [SmartGreen_Week3_App_Skeleton_and_Data.pdf](week%203/SmartGreen_Week3_App_Skeleton_and_Data.pdf)
 - 📋 **Week 3 Defense Guide & Architecture Report:** [week 3/README.md](week%203/README.md)

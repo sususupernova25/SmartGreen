@@ -83,7 +83,7 @@ def seed_database():
     print("✓ Uploading 7-day history entries...")
     for i in range(7):
         day_date = now - datetime.timedelta(days=(6 - i))
-        # Day 4 has heatwave spike (45.2 C and 22% soil moisture)
+        # day_5 (index 4) has heatwave spike (45.2 C and 22% soil moisture)
         if i == 4:
             temp = 45.2
             soil = 22.0
@@ -99,7 +99,7 @@ def seed_database():
         }
         day_id = f"day_{i+1}"
         firestore_patch(f"greenhouses/smartgreen_1/history/{day_id}", history_point)
-    print("✓ 7-day history uploaded (Includes 45.2°C anomaly on Day 4)")
+    print("✓ 7-day history uploaded (Includes 45.2°C anomaly on day_5)")
 
     # 5. Alerts (M5 Alerts)
     alerts = {
