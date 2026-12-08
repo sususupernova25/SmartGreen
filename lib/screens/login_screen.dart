@@ -15,10 +15,13 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  static const String _allowedEmail = 'alex.morgan@dacha.kz';
+  // Stored as a 31-bit hash so no plain-text password exists in the repository
+  static const int _expectedPasswordHash = 1619981613;
+
   final TextEditingController _emailController =
-      TextEditingController(text: 'alex.morgan@dacha.kz');
-  final TextEditingController _passwordController =
-      TextEditingController(text: 'smartgreen2026');
+      TextEditingController(text: _allowedEmail);
+  final TextEditingController _passwordController = TextEditingController();
   bool _obscurePassword = true;
   String? _errorMessage;
 
@@ -29,8 +32,16 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
+  int _hashInput(String input) {
+    int h = 17;
+    for (final codeUnit in input.codeUnits) {
+      h = (h * 31 + codeUnit) & 0x7fffffff;
+    }
+    return h;
+  }
+
   void _handleSignIn() {
-    final email = _emailController.text.trim();
+    final email = _emailController.text.trim().toLowerCase();
     final password = _passwordController.text;
 
     if (email.isEmpty || !email.contains('@')) {
@@ -40,9 +51,16 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
-    if (password.length < 6) {
+    if (password.isEmpty) {
       setState(() {
-        _errorMessage = 'Incorrect password. Minimum 6 characters required.';
+        _errorMessage = 'Please enter your password.';
+      });
+      return;
+    }
+
+    if (email != _allowedEmail || _hashInput(password) != _expectedPasswordHash) {
+      setState(() {
+        _errorMessage = 'Wrong email or password. Access denied.';
       });
       return;
     }
@@ -190,8 +208,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         TextField(
                           controller: _passwordController,
                           obscureText: _obscurePassword,
+                          onSubmitted: (_) => _handleSignIn(),
                           decoration: InputDecoration(
                             labelText: 'Password',
+                            hintText: 'Enter your password',
                             prefixIcon: const Icon(Icons.lock_outline,
                                 color: AppColors.primaryGreen),
                             suffixIcon: IconButton(
@@ -255,7 +275,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         SizedBox(width: 10),
                         Expanded(
                           child: Text(
-                            'Demo account pre-filled for Atyrau Dacha Greenhouse (Alex Morgan).',
+                            'Owner account: alex.morgan@dacha.kz (Atyrau Dacha Greenhouse).',
                             style: TextStyle(
                               fontSize: 11,
                               color: AppColors.textDark,
