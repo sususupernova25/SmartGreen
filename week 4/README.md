@@ -1,6 +1,7 @@
 # Week 4 — Login, Dashboard, Control (M1–M3)
 
 > **Проект:** SmartGreen — Умная теплица (APEC PetroTechnic)  
+> **Презентация защиты (10 слайдов, 16:9):** [SmartGreen_Week4_Presentation.pdf](SmartGreen_Week4_Presentation.pdf)  
 > **Живое приложение (Web / iPhone PWA):** [https://sususupernova25.github.io/SmartGreen/](https://sususupernova25.github.io/SmartGreen/)  
 > **Репозиторий:** [sususupernova25/SmartGreen](https://github.com/sususupernova25/SmartGreen)
 
