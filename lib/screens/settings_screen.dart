@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
+import '../services/auth_service.dart';
 import '../services/greenhouse_service.dart';
 import '../theme/app_colors.dart';
 import 'no_connection_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
+  final AppUser? user;
   final VoidCallback? onLogout;
 
-  const SettingsScreen({super.key, this.onLogout});
+  const SettingsScreen({super.key, this.user, this.onLogout});
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -45,19 +47,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: Colors.black12),
             ),
-            child: const Row(
+            child: Row(
               children: [
                 CircleAvatar(
                   backgroundColor: AppColors.primaryGreen,
                   radius: 24,
-                  child: Text('AM', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                  child: Text(
+                    widget.user?.initials ?? 'AM',
+                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                  ),
                 ),
-                SizedBox(width: 14),
+                const SizedBox(width: 14),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Alex Morgan', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                    Text('alex.morgan@dacha.kz · Atyrau', style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
+                    Text(
+                      widget.user?.name ?? 'Alex Morgan',
+                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                    ),
+                    Text(
+                      '${widget.user?.email ?? "alex.morgan@dacha.kz"} · ${widget.user?.location ?? "Atyrau"}',
+                      style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
+                    ),
                   ],
                 ),
               ],

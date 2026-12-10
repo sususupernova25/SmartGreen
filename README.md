@@ -29,6 +29,7 @@ Student project, APEC PetroTechnic.
 - 📱 **Week 3 Defense Presentation (PDF, 10 slides):** [SmartGreen_Week3_Presentation.pdf](week%203/SmartGreen_Week3_Presentation.pdf)
 - 📱 **Week 3 App Skeleton & Data Deliverable (PDF):** [SmartGreen_Week3_App_Skeleton_and_Data.pdf](week%203/SmartGreen_Week3_App_Skeleton_and_Data.pdf)
 - 📋 **Week 3 Defense Guide & Architecture Report:** [week 3/README.md](week%203/README.md)
+- 🔐 **Week 4 Report (M1–M3 Login, Dashboard & Control):** [week 4/README.md](week%204/README.md)
 - 🎨 **Clickable Prototype (Figma):** [SmartGreen Figma Prototype](https://www.figma.com/design/cvlv7QEPyrq8k96gOdL6Df/SmartGreen-House-DRAM?node-id=0-1&t=jOlUz4dlhIxxs6nY-1)
 - 🎨 **Style Guide (Logo, Colors, Fonts):** [SmartGreen Style Guide](https://www.figma.com/design/cvlv7QEPyrq8k96gOdL6Df/SmartGreen-House-DRAM?node-id=3-6093&t=IPj4AVZUxytpV34P-4) · [Logo](https://www.figma.com/design/cvlv7QEPyrq8k96gOdL6Df/SmartGreen-House-DRAM?node-id=3-6235&t=IPj4AVZUxytpV34P-4)
 
@@ -141,7 +142,7 @@ To test alerts and automation, change values (for example temperature to 45 °C 
 |---|---|---|
 | 1 | Idea and team, project charter, repository | Done (Defended) |
 | 2 | Figma prototype, logo and colors, app diagram | Done (Defended) |
-| 3 | App skeleton and database with test data | Done (Ready for defense) |
-| 4 | Login, dashboard, device control (M1–M3) | Planned |
+| 3 | App skeleton and database with test data | Done (Defended) |
+| 4 | Login, dashboard, device control (M1–M3) | Done (Ready for defense) |
 | 5 | Automation, alerts, history, settings, no-internet mode (M4–M8) | Planned |
 | 6 | Extra feature, APK, demo video, final defense | Planned |

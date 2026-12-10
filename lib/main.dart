@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 
 import 'firebase_options.dart';
+import 'services/auth_service.dart';
+import 'services/greenhouse_service.dart';
 import 'theme/app_colors.dart';
 import 'screens/login_screen.dart';
+import 'screens/no_greenhouse_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/control_screen.dart';
 import 'screens/plants_screen.dart';
@@ -35,18 +38,76 @@ class SmartGreenApp extends StatefulWidget {
 }
 
 class _SmartGreenAppState extends State<SmartGreenApp> {
-  bool _isLoggedIn = false;
+  final AuthService _authService = AuthService();
+  final GreenhouseService _greenhouseService = GreenhouseService();
 
-  void _handleLogin() {
-    setState(() => _isLoggedIn = true);
+  AppUser? _currentUser;
+  bool _isLoadingGreenhouse = false;
+  bool _hasGreenhouse = false;
+
+  Future<void> _handleLogin(AppUser user) async {
+    setState(() {
+      _currentUser = user;
+      _isLoadingGreenhouse = true;
+    });
+
+    final bool found = await _greenhouseService.bindUser(user);
+    if (!mounted) return;
+
+    setState(() {
+      _hasGreenhouse = found;
+      _isLoadingGreenhouse = false;
+    });
   }
 
-  void _handleLogout() {
-    setState(() => _isLoggedIn = false);
+  Future<void> _handleLogout() async {
+    await _greenhouseService.clearUser();
+    await _authService.signOut();
+    if (!mounted) return;
+    setState(() {
+      _currentUser = null;
+      _hasGreenhouse = false;
+      _isLoadingGreenhouse = false;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    Widget homeWidget;
+    if (_currentUser == null) {
+      homeWidget = LoginScreen(onLoginSuccess: _handleLogin);
+    } else if (_isLoadingGreenhouse) {
+      homeWidget = const Scaffold(
+        backgroundColor: AppColors.creamBackground,
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CircularProgressIndicator(color: AppColors.freshGreen),
+              SizedBox(height: 16),
+              Text(
+                'Loading your greenhouse...',
+                style: TextStyle(
+                  color: AppColors.primaryGreen,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    } else if (!_hasGreenhouse) {
+      homeWidget = NoGreenhouseScreen(
+        user: _currentUser!,
+        onLogout: _handleLogout,
+      );
+    } else {
+      homeWidget = MainNavigationShell(
+        user: _currentUser!,
+        onLogout: _handleLogout,
+      );
+    }
+
     return MaterialApp(
       title: 'SmartGreen',
       debugShowCheckedModeBanner: false,
@@ -54,24 +115,23 @@ class _SmartGreenAppState extends State<SmartGreenApp> {
         useMaterial3: true,
         scaffoldBackgroundColor: AppColors.creamBackground,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: AppColors.primaryGreen,
+          seedColor: AppColors.freshGreen,
           primary: AppColors.primaryGreen,
           surface: AppColors.creamBackground,
         ),
-        fontFamily: 'DM Sans',
       ),
-      home: _isLoggedIn
-          ? MainNavigationShell(onLogout: _handleLogout)
-          : LoginScreen(onLoginSuccess: _handleLogin),
+      home: homeWidget,
     );
   }
 }
 
 class MainNavigationShell extends StatefulWidget {
+  final AppUser user;
   final VoidCallback onLogout;
 
   const MainNavigationShell({
     super.key,
+    required this.user,
     required this.onLogout,
   });
 
@@ -100,6 +160,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
       context,
       MaterialPageRoute(
         builder: (_) => SettingsScreen(
+          user: widget.user,
           onLogout: () {
             Navigator.pop(context);
             widget.onLogout();
@@ -113,6 +174,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
   Widget build(BuildContext context) {
     final List<Widget> screens = [
       HomeScreen(
+        user: widget.user,
         onOpenAlerts: _openAlerts,
         onOpenControl: () => _switchTab(2),
         onOpenHistory: () => _switchTab(4),
@@ -142,27 +204,27 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home, color: AppColors.primaryGreen),
+            selectedIcon: Icon(Icons.home, color: AppColors.freshGreen),
             label: 'Home',
           ),
           NavigationDestination(
             icon: Icon(Icons.eco_outlined),
-            selectedIcon: Icon(Icons.eco, color: AppColors.primaryGreen),
+            selectedIcon: Icon(Icons.eco, color: AppColors.freshGreen),
             label: 'Plants',
           ),
           NavigationDestination(
             icon: Icon(Icons.tune_outlined),
-            selectedIcon: Icon(Icons.tune, color: AppColors.primaryGreen),
+            selectedIcon: Icon(Icons.tune, color: AppColors.freshGreen),
             label: 'Control',
           ),
           NavigationDestination(
             icon: Icon(Icons.insights_outlined),
-            selectedIcon: Icon(Icons.insights, color: AppColors.primaryGreen),
+            selectedIcon: Icon(Icons.insights, color: AppColors.freshGreen),
             label: 'Insights',
           ),
           NavigationDestination(
             icon: Icon(Icons.history_outlined),
-            selectedIcon: Icon(Icons.history, color: AppColors.primaryGreen),
+            selectedIcon: Icon(Icons.history, color: AppColors.freshGreen),
             label: 'History',
           ),
         ],
